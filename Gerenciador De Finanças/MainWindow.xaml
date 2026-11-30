@@ -45,11 +45,103 @@
         </Grid>
 
         <!-- ANDAR 2: Onde vão ficar os TextBox, ComboBox e Botões -->
-        <Border Grid.Row="1" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,15">
-            <TextBlock Text="Aqui entram os campos e botões! (◕‿◕✿)" Foreground="Gray"/>
+        <Border Grid.Row="1" Background="#FAFAFA" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="10" Padding="15" Margin="0,0,0,15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Linha 1: Campos de entrada -->
+                <Grid Grid.Row="0" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1.2*"/>
+                        <ColumnDefinition Width="1.2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Descrição -->
+                    <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <TextBlock Text="Descrição" FontSize="12" FontWeight="SemiBold" Foreground="#4B5563" Margin="0,0,0,4"/>
+                        <TextBox x:Name="txtDescricao" Height="30" Padding="6,4" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Valor -->
+                    <StackPanel Grid.Column="1" Margin="4,0">
+                        <TextBlock Text="Valor (R$)" FontSize="12" FontWeight="SemiBold" Foreground="#4B5563" Margin="0,0,0,4"/>
+                        <TextBox x:Name="txtValor" Height="30" Padding="6,4" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Tipo -->
+                    <StackPanel Grid.Column="2" Margin="4,0">
+                        <TextBlock Text="Tipo" FontSize="12" FontWeight="SemiBold" Foreground="#4B5563" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="cbTipo" Height="30" SelectedIndex="0" VerticalContentAlignment="Center">
+                            <ComboBoxItem Content="Entrada"/>
+                            <ComboBoxItem Content="Saída"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- Categoria -->
+                    <StackPanel Grid.Column="3" Margin="4,0">
+                        <TextBlock Text="Categoria" FontSize="12" FontWeight="SemiBold" Foreground="#4B5563" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="cbCategoria" Height="30" SelectedIndex="0" VerticalContentAlignment="Center">
+                            <ComboBoxItem Content="Alimentação"/>
+                            <ComboBoxItem Content="Lazer"/>
+                            <ComboBoxItem Content="Estudos"/>
+                            <ComboBoxItem Content="Transporte"/>
+                            <ComboBoxItem Content="Salário"/>
+                            <ComboBoxItem Content="Outros"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- Data -->
+                    <StackPanel Grid.Column="4" Margin="8,0,0,0">
+                        <TextBlock Text="Data" FontSize="12" FontWeight="SemiBold" Foreground="#4B5563" Margin="0,0,0,4"/>
+                        <DatePicker x:Name="dpData" Height="30" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Linha 2: Botões de ação -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="btnAdicionar" Content="Adicionar" Click="BtnAdicionar_Click" Width="110" Height="32" Margin="0,0,8,0"
+                    Background="#9333EA" Foreground="White" FontWeight="SemiBold" BorderThickness="0"/>
+
+                    <Button x:Name="btnEditar" Content="Editar" Click="BtnEditar_Click" Width="95" Height="32" Margin="0,0,8,0"
+                    Background="#E0E7FF" Foreground="#3730A3" FontWeight="SemiBold" BorderThickness="0"/>
+
+                    <Button x:Name="btnExcluir" Content="Excluir" Click="BtnExcluir_Click" Width="95" Height="32"
+                    Background="#FFE4E6" Foreground="#9F1239" FontWeight="SemiBold" BorderThickness="0"/>
+                </StackPanel>
+            </Grid>
         </Border>
 
         <!-- ANDAR 3: A tabela principal -->
-        <DataGrid Grid.Row="2" x:Name="dgTransacoes" AutoGenerateColumns="True"/>
+        <Border Grid.Row="2" Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="10" Padding="10">
+            <DataGrid x:Name="dgTransacoes"
+              Language="pt-BR"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              CanUserAddRows="False"
+              SelectionMode="Single"
+              HeadersVisibility="Column"
+              GridLinesVisibility="Horizontal"
+              HorizontalGridLinesBrush="#F3F4F6"
+              AlternatingRowBackground="#FAF5FF"
+              RowHeight="32"
+              BorderThickness="0"
+              Background="White"
+              SelectionChanged="DgTransacoes_SelectionChanged">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Descrição" Binding="{Binding Descricao}" Width="2*"/>
+                    <DataGridTextColumn Header="Valor" Binding="{Binding Valor, StringFormat=C2}" Width="1*"/>
+                    <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo}" Width="1*"/>
+                    <DataGridTextColumn Header="Categoria" Binding="{Binding Categoria}" Width="1.2*"/>
+                    <DataGridTextColumn Header="Data" Binding="{Binding Data, StringFormat=dd/MM/yyyy}" Width="1*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
     </Grid>
 </Window>
