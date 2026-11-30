@@ -1,0 +1,55 @@
+﻿<Window x:Class="Gerenciador_De_Finanças.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Gerenciador_De_Finanças"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="15">
+        <!-- Divide a tela em 3 linhas: Cartões, Formulário e Tabela -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ANDAR 1: Os 3 cartões do topo -->
+        <Grid Grid.Row="0" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#F3E8FF" CornerRadius="10" Padding="15" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Saldo Total:" FontSize="12" Foreground="#6B21A8"/>
+                    <TextBlock x:Name="txtSaldo" Text="R$ 0,00" FontSize="20" FontWeight="Bold" Foreground="#581C87"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="#DCFCE7" CornerRadius="10" Padding="15" Margin="4,0">
+                <StackPanel>
+                    <TextBlock Text="Entradas:" FontSize="12" Foreground="#166534"/>
+                    <TextBlock x:Name="txtEntradas" Text="R$ 0,00" FontSize="20" FontWeight="Bold" Foreground="#14532D"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Background="#FFE4E6" CornerRadius="10" Padding="15" Margin="8,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Saídas:" FontSize="12" Foreground="#9F1239"/>
+                    <TextBlock x:Name="txtSaidas" Text="R$ 0,00" FontSize="20" FontWeight="Bold" Foreground="#881337"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ANDAR 2: Onde vão ficar os TextBox, ComboBox e Botões -->
+        <Border Grid.Row="1" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,15">
+            <TextBlock Text="Aqui entram os campos e botões! (◕‿◕✿)" Foreground="Gray"/>
+        </Border>
+
+        <!-- ANDAR 3: A tabela principal -->
+        <DataGrid Grid.Row="2" x:Name="dgTransacoes" AutoGenerateColumns="True"/>
+    </Grid>
+</Window>
